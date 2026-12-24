@@ -8,7 +8,7 @@
 
 - `npm ci` installs the dependencies recorded in `package-lock.json`.
 - `npm start` runs the server using the port in `config.js` or the `PORT` environment variable.
-- `npm test` currently exits with an error because no test suite is configured.
+- `node --test` runs the tests in `test/`. The `npm test` script remains a failing placeholder.
 
 There is no build script. Use a copy of the data before exercising write endpoints locally.
 
@@ -18,11 +18,11 @@ Follow the existing JavaScript style with two-space indentation, single-quoted s
 
 ## Testing Guidelines
 
-No automated test framework or coverage threshold is currently configured. When adding tests, place them in a `test/` directory with names such as `pricing.test.js` and add a working `test` script. Cover GST slabs, coupon limits, stock boundaries, credit limits, and invoice reconciliation. Avoid modifying the live JSON data in tests.
+Tests use the built-in `node:test` and `node:assert/strict` modules. Place tests in `test/` with names such as `pricing.test.js` and run `node --test`. No coverage threshold is configured. Cover GST slabs, coupon limits, stock boundaries, credit limits, and invoice reconciliation. Use in-memory fixtures and avoid modifying the live JSON data.
 
 ## Commits & Pull Requests
 
-This checkout has no Git history available to establish a commit convention. Use short, descriptive commit subjects. In pull requests, summarize behavior changes, describe verification, link related issues when available, and include screenshots for UI changes.
+The available commit history uses a short `fix: ...` subject, as in `fix: fix the invoice mismatch`. Use concise, descriptive subjects. In pull requests, summarize behavior changes, describe verification, link related issues when available, and include screenshots for UI changes.
 
 ## Security & Data
 
