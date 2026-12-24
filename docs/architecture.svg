@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
   <title id="title">ShopLedger architecture</title>
-  <desc id="desc">Browser, Express server, routers, business modules, configuration and JSON storage. The numbered strip follows order placement. Customer, ledger, date and order-list code are highlighted.</desc>
+  <desc id="desc">Browser, Express server, routers, business modules, configuration and JSON storage. The numbered strip follows order placement. Inventory and order cancellation are highlighted.</desc>
   <defs>
     <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#47627b"/></marker>
     <style>
@@ -21,7 +21,7 @@
   <text x="32" y="42" class="title">ShopLedger architecture</text>
   <text x="33" y="65" class="small">POS, customer credit and GST invoicing · Static source map</text>
   <rect x="904" y="25" width="17" height="17" rx="3" class="ticket"/>
-  <text x="930" y="39" class="small">Ticket scope · orders.list only</text>
+  <text x="930" y="39" class="small">Ticket scope · orders.cancel only</text>
   <path d="M904 57 H923" class="line"/>
   <text x="930" y="61" class="small">Request / data direction</text>
 
@@ -48,7 +48,7 @@
     <rect x="672" y="126" width="155" height="74" rx="6" class="step"/>
     <text x="683" y="148" class="name">orders.js</text>
     <text x="683" y="168" class="small">Create, list, cancel</text>
-    <rect x="837" y="126" width="155" height="74" rx="6" class="ticket"/>
+    <rect x="837" y="126" width="155" height="74" rx="6" class="box"/>
     <text x="848" y="148" class="name">customers.js</text>
     <text x="848" y="168" class="small">Accounts, settlements</text>
     <rect x="1002" y="126" width="152" height="74" rx="6" class="box"/>
@@ -85,7 +85,7 @@
 
   <text x="32" y="371" class="section">lib/ · Business logic and storage</text>
   <g>
-    <rect x="32" y="384" width="215" height="112" rx="8" class="box"/>
+    <rect x="32" y="384" width="215" height="112" rx="8" class="ticket"/>
     <text x="45" y="408" class="name">inventory.js</text><text x="45" y="430" class="small">check · reserve · release</text><text x="45" y="449" class="small">getSellableStock · summarize</text>
     <rect x="262" y="384" width="215" height="112" rx="8" class="box"/>
     <text x="275" y="408" class="name">pricing.js</text><text x="275" y="430" class="small">subtotal · discount</text><text x="275" y="449" class="small">computeTotals</text>
@@ -99,13 +99,13 @@
     <rect x="32" y="509" width="215" height="112" rx="8" class="box"/>
     <text x="45" y="533" class="name">orders.js</text>
     <rect x="43" y="544" width="192" height="27" rx="4" class="ticket"/>
-    <text x="50" y="562" class="small">list · sort and filter dates</text>
-    <text x="45" y="594" class="small">add · get · cancel</text>
-    <rect x="262" y="509" width="215" height="112" rx="8" class="ticket"/>
+    <text x="50" y="562" class="small">cancel · release inventory</text>
+    <text x="45" y="594" class="small">add · get · list</text>
+    <rect x="262" y="509" width="215" height="112" rx="8" class="box"/>
     <text x="275" y="533" class="name">ledger.js</text><text x="275" y="555" class="small">chargeOrderToKhata</text><text x="275" y="574" class="small">recordSettlement · listCustomers</text><text x="275" y="593" class="small">findCustomer · reverseOrderDebit</text>
     <rect x="492" y="509" width="215" height="112" rx="8" class="box"/>
     <text x="505" y="533" class="name">reports.js</text><text x="505" y="555" class="small">getDashboardSummary</text><text x="505" y="574" class="small">getGstReconciliation</text>
-    <rect x="722" y="509" width="215" height="112" rx="8" class="ticket"/>
+    <rect x="722" y="509" width="215" height="112" rx="8" class="box"/>
     <text x="735" y="533" class="name">dates.js</text><text x="735" y="555" class="small">today · normalizeDateKey</text><text x="735" y="574" class="small">getFiscalYear</text>
     <rect x="952" y="509" width="216" height="112" rx="8" class="box"/>
     <text x="965" y="533" class="name">store.js</text><text x="965" y="555" class="small">read · write · appendAudit</text><text x="965" y="574" class="small">Synchronous JSON file I/O</text>
@@ -117,5 +117,5 @@
   <rect x="749" y="658" width="419" height="98" rx="8" class="box"/>
   <text x="763" y="683" class="name">data/db.json</text><text x="763" y="705" class="small">Products, orders, customers, settlements, audit log</text>
   <text x="763" y="725" class="small">Read and written through lib/store.js</text>
-  <text x="32" y="783" class="small">Invoice printing uses server.js → lib/invoice.js. GST reconciliation uses lib/reports.js → lib/invoice.js.</text>
+  <text x="32" y="783" class="small">Cancellation calls inventory.release, which looks up productId and reduces reserved. New order lines use id.</text>
 </svg>
